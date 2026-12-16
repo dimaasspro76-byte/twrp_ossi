@@ -2,9 +2,9 @@
 # Logical partitions (inside super)
 /system              ext4    system                                   flags=display=System;logical;slotselect
 /system_root         ext4    system                                   flags=display=System_Root;logical;slotselect;backup=0
-/vendor              erofs    vendor                                   flags=display=Vendor;logical;slotselect;mounttodecrypt
+/vendor              erofs    vendor                                   flags=display=Vendor;logical;slotselect
 /product             ext4    product                                  flags=display=Product;logical;slotselect
-/odm                 erofs    odm                                      flags=display=ODM;logical;slotselect;mounttodecrypt
+/odm                 erofs    odm                                      flags=display=ODM;logical;slotselect
 /my_product          erofs    my_product                               flags=display=my_product;logical;slotselect
 /my_engineering      erofs    my_engineering                           flags=display=my_engineering;logical;slotselect
 /my_company          erofs    my_company                               flags=display=my_company;logical;slotselect
@@ -33,8 +33,8 @@
 /cdt_engineering     emmc    /dev/block/by-name/cdt_engineering       flags=display=CDT_Engineering;slotselect
 
 # Data / metadata
-/data                f2fs    /dev/block/by-name/userdata              flags=display=Data;fileencryption=aes-256-xts:aes-256-cts:v2;keydirectory=/metadata/vold/metadata_encryption;fsflags=noatime,nosuid,nodev,discard,noflush_merge,fsync_mode=nobarrier,reserve_root=134217,resgid=1065,inlinecrypt
-/metadata            ext4    /dev/block/by-name/metadata              flags=display=Metadata;mounttodecrypt
+/data                f2fs    /dev/block/by-name/userdata              flags=display=Data;fsflags=noatime,nosuid,nodev,discard,noflush_merge,fsync_mode=nobarrier,reserve_root=134217,resgid=1065
+/metadata            ext4    /dev/block/by-name/metadata              flags=display=Metadata
 
 # MTK / OPLUS service partitions
 /mnt/vendor/protect_f ext4   /dev/block/by-name/protect1              flags=display=protect_f

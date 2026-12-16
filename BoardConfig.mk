@@ -100,7 +100,6 @@ BOARD_AVB_ENABLE := true
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 
 # Hack: prevent anti rollback
-# Match the device's real Android identity; otherwise metadata-encrypted keymaster blobs are rejected.
 PLATFORM_SECURITY_PATCH := 2025-03-01
 VENDOR_SECURITY_PATCH := 2025-03-01
 PLATFORM_VERSION := 12
@@ -116,9 +115,9 @@ TW_NO_USB_STORAGE := false
 TW_DEFAULT_LANGUAGE := ru
 TW_INCLUDE_REPACKTOOLS := true
 TW_EXCLUDE_MTP := true
-TW_INCLUDE_CRYPTO := true
-TW_INCLUDE_CRYPTO_FBE := true
-TW_INCLUDE_FBE_METADATA_DECRYPT := true
+TW_INCLUDE_CRYPTO := false
+TW_INCLUDE_CRYPTO_FBE := false
+TW_INCLUDE_FBE_METADATA_DECRYPT := false
 
 # resetprop: put libresetprop in recoveryramdisk
 TARGET_RECOVERY_DEVICE_MODULES += libresetprop
@@ -132,6 +131,6 @@ TW_RECOVERY_ADDITIONAL_RELINK_LIBRARY_FILES += \
     $(TARGET_OUT_SHARED_LIBRARIES)/android.hidl.memory@1.0.so \
     $(TARGET_OUT_SHARED_LIBRARIES)/android.hidl.memory.token@1.0.so
 
-# logcat/logd for recovery: keystore2 logs go to logd
+# logcat/logd for recovery
 TARGET_USES_LOGD := true
 TWRP_INCLUDE_LOGCAT := true
